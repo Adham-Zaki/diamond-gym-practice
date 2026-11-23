@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/*
+ * Diamond Gym design tokens (docs/design-system.md §3).
+ * Brand palette is black / white / red only. Default Tailwind colors, radii and
+ * shadows are removed on purpose so off-brand values cannot be used by accident.
+ * Contrast ratios are estimates; verify with a tool and record them in the design system.
+ */
+@theme static {
+  /* ---------- Colors ---------- */
+  --color-*: initial;
+  --color-ink: #0b0b0b;
+  --color-ink-2: #151515;
+  --color-ink-3: #222222;
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f5f5;
+  --color-line-light: #e5e5e5;
+  /* Red: fills, large text, graphics. White on red is ~4.6:1; red on ink (small text) FAILS AA. */
+  --color-red: #e32636;
+  /* Red tint for small text / icons on dark surfaces (~6:1 on ink). */
+  --color-red-on-dark: #ff4d5a;
+  /* Red shade for text on light surfaces and pressed states (~5.9:1 on white). */
+  --color-red-deep: #c21f2d;
+  --color-muted-on-light: #6b6b6b;
+  --color-muted-on-dark: #a3a3a3;
+
+  /* ---------- Typography ---------- */
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --text-display-xl: clamp(3rem, 2.1rem + 4.6vw, 8.5rem);
+  --text-display-xl--line-height: 0.9;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-l: clamp(2.25rem, 1.6rem + 3.2vw, 6rem);
+  --text-display-l--line-height: 0.95;
+  --text-display-l--letter-spacing: -0.015em;
+  --text-display-m: clamp(1.75rem, 1.4rem + 1.6vw, 3.5rem);
+  --text-display-m--line-height: 1;
+  --text-display-m--letter-spacing: -0.01em;
+  --text-title: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  --text-title--line-height: 1.15;
+  --text-body-l: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --text-body-l--line-height: 1.5;
+  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.08em;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+
+  /* ---------- Shape, elevation, motion ---------- */
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-field: 2px;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --ease-*: initial;
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Breakpoints keep Tailwind defaults: sm 640, md 768, lg 1024, xl 1280, 2xl 1536. */
+}
+
+/* Arabic: its own fonts and typographic adjustments (design-system.md §6). */
+:root:lang(ar) {
+  --font-display: var(--font-kufi), var(--font-archivo), "Segoe UI", Tahoma, sans-serif;
+  --font-sans: var(--font-plex-arabic), var(--font-archivo), "Segoe UI", Tahoma, sans-serif;
+
+  --text-display-xl: clamp(2.75rem, 1.6rem + 4vw, 6.5rem);
+  --text-display-xl--line-height: 1.15;
+  --text-display-xl--letter-spacing: 0;
+  --text-display-l: clamp(2rem, 1.5rem + 2.6vw, 5rem);
+  --text-display-l--line-height: 1.2;
+  --text-display-l--letter-spacing: 0;
+  --text-display-m--line-height: 1.25;
+  --text-display-m--letter-spacing: 0;
+  --text-title--line-height: 1.35;
+  --text-body-l--line-height: 1.8;
+  --text-body--line-height: 1.75;
+  /* Tracking breaks Arabic letter joining. */
+  --text-label--letter-spacing: 0;
+  --text-caption--line-height: 1.6;
+}
+
+@layer base {
+  :root {
+    --focus-ring: var(--color-ink);
+    --facet-size: 2.5rem;
+    --duration-fast: 150ms;
+    --duration-ui: 250ms;
+    --duration-entrance: 500ms;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-red);
+    color: var(--color-paper);
+  }
+}
+
+/* Surfaces set text color and the focus-ring color together. */
+@utility surface-dark {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  --focus-ring: var(--color-paper);
+}
+
+@utility surface-light {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  --focus-ring: var(--color-ink);
+}
+
+/* The Facet: one 45-degree cut corner at the inline-start/top edge; mirrored in RTL. */
+@utility facet {
+  clip-path: polygon(var(--facet-size) 0, 100% 0, 100% 100%, 0 100%, 0 var(--facet-size));
+
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--facet-size)) 0,
+      100% var(--facet-size),
+      100% 100%,
+      0 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Photography placeholder + motion helpers ---------- */
+
+/* Fine diagonal hatch used by ImagePlaceholder (a designed fallback, never a fake photo). */
+@utility placeholder-hatch {
+  background-color: var(--color-ink-2);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0,
+    transparent 13px,
+    rgb(255 255 255 / 0.045) 13px,
+    rgb(255 255 255 / 0.045) 14px
+  );
+}
+
+/* Entrance reveal: content is visible without JS; the observer island opts in. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity var(--duration-entrance) var(--ease-brand),
+      transform var(--duration-entrance) var(--ease-brand);
+  }
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+dialog::backdrop {
+  background-color: var(--color-ink);
+}
+
+.membership-carousel-track {
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.membership-carousel-track::-webkit-scrollbar {
+  display: none;
+}
