@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { env } from "@/lib/env";
 import type { Locale } from "@/lib/i18n/config";
 import { localeUrl } from "@/lib/i18n/routes";
+import { withBasePath } from "@/lib/site-path";
 
 const DAY_NAMES = {
   mon: "Monday",
@@ -35,8 +36,8 @@ function hoursSpec(hours: Hours) {
 export function buildGymJsonLd(locale: Locale): Record<string, unknown> {
   const url = localeUrl(locale, env.siteUrl);
   const origin = localeUrl("en", env.siteUrl);
-  const logo = new URL("/brand/logo.png", env.siteUrl).toString();
-  const image = new URL("/brand/og.png", env.siteUrl).toString();
+  const logo = new URL(withBasePath("/brand/logo.png"), env.siteUrl).toString();
+  const image = new URL(withBasePath("/brand/og.png"), env.siteUrl).toString();
   const name = site.name[locale] || site.name.en;
 
   const business: Record<string, unknown> = {

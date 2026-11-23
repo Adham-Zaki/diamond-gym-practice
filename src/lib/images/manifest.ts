@@ -1,4 +1,5 @@
 import manifestJson from "@/generated/image-manifest.json";
+import { withBasePath } from "@/lib/site-path";
 
 export interface ManifestPhoto {
   collection: string;
@@ -19,7 +20,7 @@ export interface Manifest {
 export const manifest = manifestJson as unknown as Manifest;
 
 export function variantUrl(id: string, hash: string, width: number, ext: "avif" | "webp"): string {
-  return `/images/p/${id}-${width}w-${hash}.${ext}`;
+  return withBasePath(`/images/p/${id}-${width}w-${hash}.${ext}`);
 }
 
 export function buildSrcSet(id: string, photo: ManifestPhoto, ext: "avif" | "webp"): string {

@@ -1,8 +1,9 @@
 import { LOCALES, LOCALE_META, DEFAULT_LOCALE, type Locale } from "./config";
+import { withBasePath } from "@/lib/site-path";
 
 /** Canonical path for a locale: `/` for English, `/ar/` for Arabic. */
 export function localePath(locale: Locale): string {
-  return LOCALE_META[locale].path;
+  return withBasePath(LOCALE_META[locale].path);
 }
 
 /** Locale path with an in-page anchor, e.g. `/ar/#membership`. The hash is validated. */

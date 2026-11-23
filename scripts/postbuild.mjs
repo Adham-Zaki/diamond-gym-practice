@@ -1,4 +1,4 @@
-import { cpSync, existsSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 /**
@@ -24,6 +24,11 @@ if (!existsSync(source)) {
 
 rmSync(resolve(out, "404"), { recursive: true, force: true });
 rmSync(resolve(out, "_not-found"), { recursive: true, force: true });
-cpSync(source, resolve(out, "404.html"));
+const notFound = readFileSync(source, "utf8");
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+const prefixedNotFound = basePath
+  ? notFound.replaceAll('href="/ar/"', `href="${basePath}/ar/"`).replaceAll('href="/"', `href="${basePath}/"`)
+  : notFound;
+writeFileSync(resolve(out, "404.html"), prefixedNotFound);
 
 console.log("postbuild: installed templates/404.html as out/404.html");

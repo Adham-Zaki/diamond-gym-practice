@@ -10,6 +10,7 @@ import { LOCALE_META, otherLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localePath } from "@/lib/i18n/routes";
 import { mailLink, telLink } from "@/lib/leads/links";
+import { withBasePath } from "@/lib/site-path";
 
 const SOCIAL_LABELS = {
   instagram: "Instagram",
@@ -41,7 +42,7 @@ export function Footer({ locale }: { locale: Locale }) {
       <Container>
         {/* eslint-disable-next-line @next/next/no-img-element -- static asset, no optimizer */}
         <img
-          src="/brand/logo.png"
+          src={withBasePath("/brand/logo.png")}
           width={874}
           height={512}
           alt={dict.meta.siteName}
