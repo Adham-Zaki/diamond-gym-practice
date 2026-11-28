@@ -34,7 +34,7 @@ export const pricing = parseContent(
             name: { en: "Hadid + Cardio", ar: "حديد + كارديو" },
             price: 650,
             order: 2,
-            feature: true,
+            featured: true,
           },
         ],
       },
@@ -66,7 +66,7 @@ export const pricing = parseContent(
               { en: "Invitations: 2", ar: "الدعوات: 2" },
             ],
             order: 3,
-            feature: true,
+            featured: true,
           },
           {
             id: "six-months",
